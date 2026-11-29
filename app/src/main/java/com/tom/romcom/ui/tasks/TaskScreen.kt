@@ -104,205 +104,224 @@ fun TaskScreen(
             }
         }
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .padding(innerPadding),
-            contentPadding = PaddingValues(bottom = 88.dp)
-        ) {
-            item(key = "exams") {
-                Row(
+        when {
+            openTasks.isEmpty() && completedTasks.isEmpty() && remainingExams.isEmpty() ->
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .heightIn(min = 48.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = stringResource(R.string.exams),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .weight(1f)
-                    )
-                    if (remainingExams.size > 3) {
-                        TextButton(
-                            onClick = { expandedExamList = !expandedExamList },
-                            contentPadding = PaddingValues()
-                        ) {
-                            Text(
-                                text = if (expandedExamList) stringResource(R.string.show_less)
-                                else stringResource(R.string.show_all, remainingExams.size),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                }
-            }
-            if (remainingExams.isEmpty()) {
-                item("no_exams") {
-                    Text(
-                        text = stringResource(R.string.no_exams),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                        text = stringResource(R.string.no_open_tasks),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-            } else {
-                items(
-                    if (!expandedExamList) remainingExams.take(3) else remainingExams,
-                    key = { "exam_${it.exam.id}" }) {
-                    ExamCard(
-                        exam = it,
-                        onClick = { onExamClick(it.exam.id) },
-                        modifier = Modifier
-                            .padding(start = 16.dp, end = 16.dp)
-                            .padding(bottom = 8.dp)
-                    )
-                }
-            }
-            if (openTasks.isEmpty() && completedTasks.isEmpty()) {
-                item(key = "no_tasks") {
+
+            else -> LazyColumn(
+                modifier = Modifier
+                    .padding(innerPadding),
+                contentPadding = PaddingValues(bottom = 88.dp)
+            ) {
+                item(key = "exams") {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.Center
+                            .padding(horizontal = 16.dp)
+                            .heightIn(min = 48.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = stringResource(R.string.no_open_tasks),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = stringResource(R.string.exams),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .weight(1f)
+                        )
+                        if (remainingExams.size > 3) {
+                            TextButton(
+                                onClick = { expandedExamList = !expandedExamList },
+                                contentPadding = PaddingValues()
+                            ) {
+                                Text(
+                                    text = if (expandedExamList) stringResource(R.string.show_less)
+                                    else stringResource(R.string.show_all, remainingExams.size),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+                if (remainingExams.isEmpty()) {
+                    item("no_exams") {
+                        Text(
+                            text = stringResource(R.string.no_exams),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 10.dp)
+                        )
+                    }
+                } else {
+                    items(
+                        if (!expandedExamList) remainingExams.take(3) else remainingExams,
+                        key = { "exam_${it.exam.id}" }) {
+                        ExamCard(
+                            exam = it,
+                            onClick = { onExamClick(it.exam.id) },
+                            modifier = Modifier
+                                .padding(start = 16.dp, end = 16.dp)
+                                .padding(bottom = 8.dp)
                         )
                     }
                 }
-            } else {
-                item(key = "filter_chips") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        TaskType.entries.forEach { type ->
-                            FilterChip(
-                                selected = type in selectedTypes,
-                                onClick = { viewModel.toggleType(type) },
-                                label = { Text(taskLabel(type)) },
-                                leadingIcon = if (type in selectedTypes) {
-                                    {
-                                        Icon(
-                                            painterResource(R.drawable.ic_check),
-                                            contentDescription = null
-                                        )
-                                    }
-                                } else null
-                            )
-                        }
-                    }
-                }
-                item(key = "open_header") {
-                    Text(
-                        text = if (filteredOpenTasks.isNotEmpty()) stringResource(
-                            R.string.open_header,
-                            filteredOpenTasks.size
-                        ) else stringResource(R.string.open_header_done),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                    )
-                }
-                if (filteredOpenTasks.isEmpty()) {
-                    item {
+                if (openTasks.isEmpty() && completedTasks.isEmpty()) {
+                    item(key = "no_tasks") {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(
-                                6.dp,
-                                alignment = Alignment.CenterHorizontally
-                            )
+                            horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = if (openTasks.isEmpty()) stringResource(R.string.tasks_done)
-                                else stringResource(R.string.no_open_tasks_filter),
+                                text = stringResource(R.string.no_open_tasks),
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                 } else {
-
-                    items(items = filteredOpenTasks, key = { it.task.id }) { taskWithCourse ->
-                        TaskRow(
-                            taskWithCourse = taskWithCourse,
-                            onClick = { onTaskClick(taskWithCourse.task.id) },
-                            onCheckedChange = { checked ->
-                                viewModel.setCompleted(
-                                    taskWithCourse.task,
-                                    checked
+                    item(key = "filter_chips") {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState())
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            TaskType.entries.forEach { type ->
+                                FilterChip(
+                                    selected = type in selectedTypes,
+                                    onClick = { viewModel.toggleType(type) },
+                                    label = { Text(taskLabel(type)) },
+                                    leadingIcon = if (type in selectedTypes) {
+                                        {
+                                            Icon(
+                                                painterResource(R.drawable.ic_check),
+                                                contentDescription = null
+                                            )
+                                        }
+                                    } else null
                                 )
                             }
-                        )
+                        }
                     }
-                }
-                item("done_header") {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable(onClick = { expanded = !expanded })
-                                .padding(start = 16.dp, end = 4.dp)
-                                .padding(vertical = 0.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_chevron_right),
-                            contentDescription = null,
-                            modifier = if (expanded) Modifier.rotate(90f) else Modifier.rotate(
-                                0f
-                            )
-                        )
+                    item(key = "open_header") {
                         Text(
-                            text = if (filteredCompletedTasks.isEmpty()) stringResource(R.string.done_header_empty) else stringResource(
-                                R.string.done_header,
-                                filteredCompletedTasks.size
-                            ),
+                            text = if (filteredOpenTasks.isNotEmpty()) stringResource(
+                                R.string.open_header,
+                                filteredOpenTasks.size
+                            ) else stringResource(R.string.open_header_done),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 10.dp)
                         )
-                        IconButton(
-                            onClick = { showDeleteDialog = true },
-                            enabled = filteredCompletedTasks.isNotEmpty()
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_delete),
-                                contentDescription = stringResource(R.string.delete)
+                    }
+                    if (filteredOpenTasks.isEmpty()) {
+                        item {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    6.dp,
+                                    alignment = Alignment.CenterHorizontally
+                                )
+                            ) {
+                                Text(
+                                    text = if (openTasks.isEmpty()) stringResource(R.string.tasks_done)
+                                    else stringResource(R.string.no_open_tasks_filter),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    } else {
+
+                        items(items = filteredOpenTasks, key = { it.task.id }) { taskWithCourse ->
+                            TaskRow(
+                                taskWithCourse = taskWithCourse,
+                                onClick = { onTaskClick(taskWithCourse.task.id) },
+                                onCheckedChange = { checked ->
+                                    viewModel.setCompleted(
+                                        taskWithCourse.task,
+                                        checked
+                                    )
+                                }
                             )
                         }
                     }
-                }
-
-                if (expanded) {
-                    items(items = filteredCompletedTasks, key = { it.task.id }) { taskWithCourse ->
-                        TaskRow(
-                            taskWithCourse = taskWithCourse,
-                            onClick = { onTaskClick(taskWithCourse.task.id) },
-                            onCheckedChange = { checked ->
-                                viewModel.setCompleted(
-                                    task = taskWithCourse.task,
-                                    completed = checked
+                    item("done_header") {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable(onClick = { expanded = !expanded })
+                                    .padding(start = 16.dp, end = 4.dp)
+                                    .padding(vertical = 0.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_chevron_right),
+                                contentDescription = null,
+                                modifier = if (expanded) Modifier.rotate(90f) else Modifier.rotate(
+                                    0f
+                                )
+                            )
+                            Text(
+                                text = if (filteredCompletedTasks.isEmpty()) stringResource(R.string.done_header_empty) else stringResource(
+                                    R.string.done_header,
+                                    filteredCompletedTasks.size
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { showDeleteDialog = true },
+                                enabled = filteredCompletedTasks.isNotEmpty()
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_delete),
+                                    contentDescription = stringResource(R.string.delete)
                                 )
                             }
-                        )
+                        }
+                    }
+
+                    if (expanded) {
+                        items(
+                            items = filteredCompletedTasks,
+                            key = { it.task.id }) { taskWithCourse ->
+                            TaskRow(
+                                taskWithCourse = taskWithCourse,
+                                onClick = { onTaskClick(taskWithCourse.task.id) },
+                                onCheckedChange = { checked ->
+                                    viewModel.setCompleted(
+                                        task = taskWithCourse.task,
+                                        completed = checked
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             }
