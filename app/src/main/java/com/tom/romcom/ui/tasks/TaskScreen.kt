@@ -69,6 +69,7 @@ fun TaskScreen(
                 Text(
                     pluralStringResource(
                         R.plurals.delete_tasks,
+                        filteredCompletedTasks.size,
                         filteredCompletedTasks.size
                     )
                 )
@@ -180,6 +181,16 @@ fun TaskScreen(
                     }
                 }
                 if (openTasks.isEmpty() && completedTasks.isEmpty()) {
+                    item(key = "open_header_done") {
+                        Text(
+                            text = stringResource(R.string.open_header_done),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 10.dp)
+                        )
+                    }
                     item(key = "no_tasks") {
                         Row(
                             modifier = Modifier
