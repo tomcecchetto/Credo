@@ -72,6 +72,7 @@ fun CalendarScreen(
     val openExerciseCountByDay by viewModel.openExerciseCountByDay.collectAsState(initial = emptyMap())
     val examDays by viewModel.examDays.collectAsState(initial = emptySet())
     val examsForDay by viewModel.examsForDay.collectAsState(initial = emptyList())
+    val examsForWeek by viewModel.examsForWeek.collectAsState(initial = emptyList())
     val tasksForDay by viewModel.tasksForDay.collectAsState(initial = emptyList())
 
     Scaffold(
@@ -220,7 +221,9 @@ fun CalendarScreen(
 
                         CalendarView.WEEK -> {
                             val gridStartWeek = weekStart(selectedDay)
-                            val hasWeekend = weekLectures.any { it.epochDay >= gridStartWeek + 5 }
+                            val hasWeekend =
+                                weekLectures.any { it.epochDay >= gridStartWeek + 5 } ||
+                                        examsForWeek.any { it.exam.epochDay >= gridStartWeek + 5 }
                             val daysListWeek =
                                 (if (hasWeekend) 0..6 else 0..4).map { gridStartWeek + it }
                             val startTimesSorted =
@@ -265,6 +268,32 @@ fun CalendarScreen(
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (day == today) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
                                             )
+                                        }
+                                    }
+                                }
+                                if (examsForWeek.isNotEmpty()) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth(),
+                                        verticalAlignment = Alignment.Top
+                                    ) {
+                                        Spacer(Modifier.width(timeColumnWidth))
+                                        daysListWeek.forEach { day ->
+                                            val dayExams =
+                                                examsForWeek.filter { it.exam.epochDay == day }
+                                            Column(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .padding(2.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                dayExams.forEach { exam ->
+                                                    WeekExamCell(
+                                                        exam = exam,
+                                                        modifier = Modifier.fillMaxWidth()
+                                                    )
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -339,7 +368,9 @@ fun CalendarScreen(
                                                                 text = formatMinuteOfDay(endOfRow),
                                                                 style = MaterialTheme.typography.labelSmall,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                modifier = Modifier.width(timeColumnWidth)
+                                                                modifier = Modifier.width(
+                                                                    timeColumnWidth
+                                                                )
                                                             )
                                                             Text(
                                                                 text = formatMinuteOfDay(nextStart),
@@ -347,7 +378,9 @@ fun CalendarScreen(
                                                                     fontSize = 10.sp
                                                                 ),
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                modifier = Modifier.width(timeColumnWidth)
+                                                                modifier = Modifier.width(
+                                                                    timeColumnWidth
+                                                                )
                                                             )
                                                         }
                                                         Box(
@@ -355,12 +388,18 @@ fun CalendarScreen(
                                                                 .weight(1f)
                                                                 .fillMaxHeight()
                                                                 .padding(horizontal = 2.dp)
-                                                                .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f),
-                                                                    RoundedCornerShape(8.dp)),
+                                                                .background(
+                                                                    MaterialTheme.colorScheme.tertiary.copy(
+                                                                        alpha = 0.15f
+                                                                    ),
+                                                                    RoundedCornerShape(8.dp)
+                                                                ),
                                                             contentAlignment = Alignment.Center
                                                         ) {
                                                             Text(
-                                                                text = if (endOfRow <= 12 * 60 && nextStart >= 13 * 60) stringResource(R.string.lunch) else stringResource(R.string.break_time),
+                                                                text = if (endOfRow <= 12 * 60 && nextStart >= 13 * 60) stringResource(
+                                                                    R.string.lunch
+                                                                ) else stringResource(R.string.break_time),
                                                                 color = MaterialTheme.colorScheme.tertiary,
                                                                 style = MaterialTheme.typography.labelSmall
                                                             )
@@ -421,7 +460,8 @@ fun CalendarScreen(
                                                 hasExam = day in examDays,
                                                 hasOpenProjectOrLabDeadline = day in openDeadlineDays,
                                                 hasCompletedProjectOrLabDeadline = day in completedDeadlineDays,
-                                                openExercisesCount = openExerciseCountByDay[day] ?: 0,
+                                                openExercisesCount = openExerciseCountByDay[day]
+                                                    ?: 0,
                                                 onClick = { viewModel.selectDay(day) },
                                                 modifier = Modifier.weight(1f)
                                             )
@@ -464,10 +504,11 @@ fun CalendarScreen(
                                             exam = exam,
                                             modifier = Modifier
                                                 .padding(horizontal = 8.dp)
-                                                .padding(bottom = 4.dp))
+                                                .padding(bottom = 4.dp)
+                                        )
                                     }
 
-                                    items(tasksForDay) {taskWithCourse ->
+                                    items(tasksForDay) { taskWithCourse ->
                                         TaskRow(
                                             taskWithCourse = taskWithCourse,
                                             onClick = { onTaskClick(taskWithCourse.task.id) },

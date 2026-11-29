@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.tom.romcom.data.CredoDatabase
 import com.tom.romcom.data.Exam
+import com.tom.romcom.data.ExamWithCourse
 import com.tom.romcom.data.Semester
 import com.tom.romcom.data.Task
 import com.tom.romcom.data.TaskWithCourse
@@ -73,6 +74,11 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
         val startDay = weekStart(day)
         val endDay = startDay + 6
         lectureDao.getLecturesBetween(startDay, endDay)
+    }
+    val examsForWeek: Flow<List<ExamWithCourse>> = _selectedDay.flatMapLatest { day ->
+        val startDay = weekStart(day)
+        val endDay = startDay + 6
+        examDao.getExamsBetween(startDay, endDay)
     }
     val examsForDay = _selectedDay.flatMapLatest { day ->
         examDao.getExamsForDay(day)
