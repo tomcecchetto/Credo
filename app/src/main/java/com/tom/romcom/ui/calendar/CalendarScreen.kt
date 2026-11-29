@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -44,6 +46,8 @@ import com.tom.romcom.ui.formatDayHeader
 import com.tom.romcom.ui.formatMinuteOfDay
 import com.tom.romcom.ui.formatShortDate
 import com.tom.romcom.ui.tasks.TaskRow
+import com.tom.romcom.ui.theme.NearBlack
+import com.tom.romcom.ui.theme.SoftRed
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -262,12 +266,29 @@ fun CalendarScreen(
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = if (day == today) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
                                             )
-                                            Text(
-                                                text = date.dayOfMonth.toString(),
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = if (day == today) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
-                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(26.dp)
+                                                    .background(
+                                                        color = when {
+                                                            day in examDays -> SoftRed
+                                                            else -> Color.Transparent
+                                                        },
+                                                        shape = CircleShape
+                                                    ),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(
+                                                    text = date.dayOfMonth.toString(),
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = when (day) {
+                                                        in examDays -> NearBlack
+                                                        today -> MaterialTheme.colorScheme.onSecondaryContainer
+                                                        else -> MaterialTheme.colorScheme.onSurface
+                                                    }
+                                                )
+                                            }
                                         }
                                     }
                                 }
