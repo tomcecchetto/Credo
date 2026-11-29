@@ -71,7 +71,7 @@ fun StudySessionScreen(
         },
         floatingActionButtonPosition = FabPosition.Center,
         floatingActionButton = {
-            if (runningSession == null) {
+            if (runningSession == null && courses.isNotEmpty()) {
                 FloatingActionButton(
                     onClick = onAddSession
                 ) {
@@ -83,24 +83,37 @@ fun StudySessionScreen(
             }
         }
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            // local copy so Kotlin can smart-cast the delegated value
-            val running = runningSession
-            Column(
+        when {
+            courses.isEmpty() ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = stringResource(R.string.add_course_first),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+            else -> Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .fillMaxSize()
+                    .padding(innerPadding),
             ) {
-                if (running == null) {
-                    if (courses.isEmpty()) {
-                        Text(stringResource(R.string.add_course_first))
-                    } else {
+                // local copy so Kotlin can smart-cast the delegated value
+                val running = runningSession
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    if (running == null) {
                         var expanded by remember { mutableStateOf(false) }
                         ExposedDropdownMenuBox(
                             expanded = expanded,
@@ -113,7 +126,11 @@ fun StudySessionScreen(
                                 onValueChange = {},
                                 readOnly = true,
                                 label = { Text(stringResource(R.string.course_name)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+                                trailingIcon = {
+                                    ExposedDropdownMenuDefaults.TrailingIcon(
+                                        expanded
+                                    )
+                                },
                                 modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)
                             )
                             ExposedDropdownMenu(
@@ -139,46 +156,46 @@ fun StudySessionScreen(
                         ) {
                             Text(stringResource(R.string.start))
                         }
-                    }
-                } else {
-                    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-                    LaunchedEffect(running.id) {
-                        while (true) {
-                            now = System.currentTimeMillis()
-                            delay(duration = 1000.milliseconds)
+                    } else {
+                        var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+                        LaunchedEffect(running.id) {
+                            while (true) {
+                                now = System.currentTimeMillis()
+                                delay(duration = 1000.milliseconds)
+                            }
+                        }
+                        val courseName = courses.firstOrNull { it.id == running.courseId }?.name
+                        Text(
+                            text = courseName ?: "",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Text(
+                            text = formatDuration(now - running.startTime),
+                            style = MaterialTheme.typography.displayMedium
+                        )
+                        Button(
+                            onClick = { viewModel.stop() },
+                        ) {
+                            Text(stringResource(R.string.stop))
                         }
                     }
-                    val courseName = courses.firstOrNull { it.id == running.courseId }?.name
-                    Text(
-                        text = courseName ?: "",
-                        style = MaterialTheme.typography.titleMedium
-                    )
-
-                    Text(
-                        text = formatDuration(now - running.startTime),
-                        style = MaterialTheme.typography.displayMedium
-                    )
-                    Button(
-                        onClick = { viewModel.stop() },
-                    ) {
-                        Text(stringResource(R.string.stop))
-                    }
                 }
-            }
-            if (running == null) {
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(bottom = 88.dp)
-                ) {
-                    items(items = finishedSessions, key = { it.id }) { session ->
-                        val course = courses.firstOrNull { it.id == session.courseId }
-                        if (course != null) {
-                            StudySessionRow(
-                                session = session,
-                                course = course,
-                                onClick = { onSessionClick(session.id) }
-                            )
+                if (running == null) {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(bottom = 88.dp)
+                    ) {
+                        items(items = finishedSessions, key = { it.id }) { session ->
+                            val course = courses.firstOrNull { it.id == session.courseId }
+                            if (course != null) {
+                                StudySessionRow(
+                                    session = session,
+                                    course = course,
+                                    onClick = { onSessionClick(session.id) }
+                                )
+                            }
                         }
                     }
                 }
