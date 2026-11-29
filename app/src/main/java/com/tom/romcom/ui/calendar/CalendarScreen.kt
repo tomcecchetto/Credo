@@ -180,7 +180,7 @@ fun CalendarScreen(
                         CalendarView.DAY -> {
 
 
-                            if (lectures.isEmpty()) {
+                            if (lectures.isEmpty() && examsForDay.isEmpty()) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -200,6 +200,14 @@ fun CalendarScreen(
                                         .fillMaxWidth()
                                         .weight(1f)
                                 ) {
+                                    items(examsForDay) { exam ->
+                                        ExamRow(
+                                            exam = exam,
+                                            modifier = Modifier
+                                                .padding(horizontal = 16.dp)
+                                                .padding(bottom = 4.dp)
+                                        )
+                                    }
                                     items(lectures) { lecture ->
                                         LectureRow(
                                             lecture = lecture,
