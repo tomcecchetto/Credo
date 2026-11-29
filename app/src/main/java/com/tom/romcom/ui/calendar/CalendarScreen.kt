@@ -103,7 +103,7 @@ fun CalendarScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.no_timetable),
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Button(onClick = onImportTimetable) {
