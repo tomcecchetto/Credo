@@ -183,8 +183,6 @@ fun CalendarScreen(
                     }
                     when (selectedView) {
                         CalendarView.DAY -> {
-
-
                             if (lectures.isEmpty() && examsForDay.isEmpty()) {
                                 Column(
                                     modifier = Modifier
@@ -322,108 +320,132 @@ fun CalendarScreen(
                                     weekLectures.filter { it.startMinute == start }
                                         .maxOf { it.endMinute }
                                 }
-                                LazyColumn(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .weight(1f)
-                                ) {
-                                    startTimesSorted.forEachIndexed { index, start ->
-                                        val endOfRow = rowsEnd[start] ?: start
-                                        item {
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(96.dp)
-                                                    .padding(top = 4.dp)
-                                            ) {
-                                                Column(
+                                if (weekLectures.isEmpty()) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .weight(1f),
+                                        verticalArrangement = Arrangement.Center,
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.no_lectures_this_week),
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                } else {
+                                    LazyColumn(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .weight(1f)
+                                    ) {
+                                        startTimesSorted.forEachIndexed { index, start ->
+                                            val endOfRow = rowsEnd[start] ?: start
+                                            item {
+                                                Row(
                                                     modifier = Modifier
-                                                        .width(timeColumnWidth)
-                                                        .padding(top = 6.dp)
+                                                        .fillMaxWidth()
+                                                        .height(96.dp)
+                                                        .padding(top = 4.dp)
                                                 ) {
-                                                    Text(
-                                                        text = formatMinuteOfDay(start),
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        modifier = Modifier.width(timeColumnWidth)
-                                                    )
-                                                    Text(
-                                                        text = formatMinuteOfDay(endOfRow),
-                                                        style = MaterialTheme.typography.labelSmall.copy(
-                                                            fontSize = 10.sp
-                                                        ),
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        modifier = Modifier.width(timeColumnWidth)
-                                                    )
-                                                }
-
-                                                daysListWeek.forEach { day ->
-                                                    val lecture =
-                                                        weekLectures.firstOrNull { it.epochDay == day && it.startMinute == start }
-                                                    WeekDayCell(
-                                                        lecture = lecture,
+                                                    Column(
                                                         modifier = Modifier
-                                                            .weight(1f)
-                                                            .fillMaxHeight()
-                                                            .padding(2.dp)
-                                                    )
-                                                }
-                                            }
-                                        }
-                                        if (index < startTimesSorted.lastIndex) {
-                                            val nextStart = startTimesSorted[index + 1]
-                                            if (nextStart - endOfRow >= 45) {
-                                                item {
-                                                    Row(
-                                                        modifier = Modifier
-                                                            .padding(top = 4.dp)
-                                                            .height(34.dp)
-                                                            .fillMaxWidth(),
-                                                        verticalAlignment = Alignment.CenterVertically
+                                                            .width(timeColumnWidth)
+                                                            .padding(top = 6.dp)
                                                     ) {
-                                                        Column(
-                                                            modifier = Modifier
-                                                                .width(timeColumnWidth)
-                                                        ) {
-                                                            Text(
-                                                                text = formatMinuteOfDay(endOfRow),
-                                                                style = MaterialTheme.typography.labelSmall,
-                                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                modifier = Modifier.width(
-                                                                    timeColumnWidth
-                                                                )
+                                                        Text(
+                                                            text = formatMinuteOfDay(start),
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            modifier = Modifier.width(
+                                                                timeColumnWidth
                                                             )
-                                                            Text(
-                                                                text = formatMinuteOfDay(nextStart),
-                                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                                    fontSize = 10.sp
-                                                                ),
-                                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                modifier = Modifier.width(
-                                                                    timeColumnWidth
-                                                                )
+                                                        )
+                                                        Text(
+                                                            text = formatMinuteOfDay(endOfRow),
+                                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                                fontSize = 10.sp
+                                                            ),
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            modifier = Modifier.width(
+                                                                timeColumnWidth
                                                             )
-                                                        }
-                                                        Box(
+                                                        )
+                                                    }
+
+                                                    daysListWeek.forEach { day ->
+                                                        val lecture =
+                                                            weekLectures.firstOrNull { it.epochDay == day && it.startMinute == start }
+                                                        WeekDayCell(
+                                                            lecture = lecture,
                                                             modifier = Modifier
                                                                 .weight(1f)
                                                                 .fillMaxHeight()
-                                                                .padding(horizontal = 2.dp)
-                                                                .background(
-                                                                    MaterialTheme.colorScheme.tertiary.copy(
-                                                                        alpha = 0.15f
-                                                                    ),
-                                                                    RoundedCornerShape(8.dp)
-                                                                ),
-                                                            contentAlignment = Alignment.Center
+                                                                .padding(2.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                            if (index < startTimesSorted.lastIndex) {
+                                                val nextStart = startTimesSorted[index + 1]
+                                                if (nextStart - endOfRow >= 45) {
+                                                    item {
+                                                        Row(
+                                                            modifier = Modifier
+                                                                .padding(top = 4.dp)
+                                                                .height(34.dp)
+                                                                .fillMaxWidth(),
+                                                            verticalAlignment = Alignment.CenterVertically
                                                         ) {
-                                                            Text(
-                                                                text = if (endOfRow <= 12 * 60 && nextStart >= 13 * 60) stringResource(
-                                                                    R.string.lunch
-                                                                ) else stringResource(R.string.break_time),
-                                                                color = MaterialTheme.colorScheme.tertiary,
-                                                                style = MaterialTheme.typography.labelSmall
-                                                            )
+                                                            Column(
+                                                                modifier = Modifier
+                                                                    .width(timeColumnWidth)
+                                                            ) {
+                                                                Text(
+                                                                    text = formatMinuteOfDay(
+                                                                        endOfRow
+                                                                    ),
+                                                                    style = MaterialTheme.typography.labelSmall,
+                                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                                    modifier = Modifier.width(
+                                                                        timeColumnWidth
+                                                                    )
+                                                                )
+                                                                Text(
+                                                                    text = formatMinuteOfDay(
+                                                                        nextStart
+                                                                    ),
+                                                                    style = MaterialTheme.typography.labelSmall.copy(
+                                                                        fontSize = 10.sp
+                                                                    ),
+                                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                                    modifier = Modifier.width(
+                                                                        timeColumnWidth
+                                                                    )
+                                                                )
+                                                            }
+                                                            Box(
+                                                                modifier = Modifier
+                                                                    .weight(1f)
+                                                                    .fillMaxHeight()
+                                                                    .padding(horizontal = 2.dp)
+                                                                    .background(
+                                                                        MaterialTheme.colorScheme.tertiary.copy(
+                                                                            alpha = 0.15f
+                                                                        ),
+                                                                        RoundedCornerShape(8.dp)
+                                                                    ),
+                                                                contentAlignment = Alignment.Center
+                                                            ) {
+                                                                Text(
+                                                                    text = if (endOfRow <= 12 * 60 && nextStart >= 13 * 60) stringResource(
+                                                                        R.string.lunch
+                                                                    ) else stringResource(R.string.break_time),
+                                                                    color = MaterialTheme.colorScheme.tertiary,
+                                                                    style = MaterialTheme.typography.labelSmall
+                                                                )
+                                                            }
                                                         }
                                                     }
                                                 }

@@ -134,6 +134,7 @@
     <string name="import_backup">Backup importieren</string>
     <string name="import_confirm">Importieren</string>
     <string name="import_backup_warning">Dadurch werden alle Daten auf diesem Gerät ersetzt. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="no_lectures_this_week">Keine Lektionen in dieser Woche</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Prüfung in %d Tag</item>

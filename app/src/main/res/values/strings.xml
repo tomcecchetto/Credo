@@ -134,6 +134,7 @@
     <string name="import_backup">Import backup</string>
     <string name="import_confirm">Import</string>
     <string name="import_backup_warning">This replaces all data on this device. This cannot be undone.</string>
+    <string name="no_lectures_this_week">No lectures this week</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Exam in %d day</item>
