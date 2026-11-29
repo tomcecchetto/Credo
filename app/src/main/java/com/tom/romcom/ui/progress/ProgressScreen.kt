@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
@@ -164,7 +165,9 @@ fun ProgressScreen(
                 )
                 Spacer(Modifier.height(24.dp))
                 Column(
-                    modifier = Modifier.padding(horizontal = 24.dp),
+                    modifier = Modifier
+                        .padding(horizontal = 24.dp)
+                        .widthIn(max = 400.dp),
                     horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -186,7 +189,6 @@ fun ProgressScreen(
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.width(24.dp)
                             )
-                            Spacer(Modifier.height(8.dp))
                             Text(
                                 text = string, style = MaterialTheme.typography.bodyLarge,
                                 modifier = Modifier.weight(1f)
