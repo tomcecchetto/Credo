@@ -135,6 +135,10 @@
     <string name="import_confirm">Import</string>
     <string name="import_backup_warning">This replaces all data on this device. This cannot be undone.</string>
     <string name="no_lectures_this_week">No lectures this week</string>
+    <string name="breaks">Breaks</string>
+    <string name="deadlines">Deadlines</string>
+    <string name="breaks_description">Reminders to take a break during a study session</string>
+    <string name="deadlines_description">Upcoming exams and tasks</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Exam in %d day</item>
