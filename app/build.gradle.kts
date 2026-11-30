@@ -70,4 +70,5 @@ dependencies {
     implementation(libs.colorpicker.compose)
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.datastore.preferences)
 }
