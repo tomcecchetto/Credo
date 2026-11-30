@@ -139,6 +139,10 @@
     <string name="deadlines">Fristen</string>
     <string name="breaks_description">Erinnerungen an Pausen während einer Lernsession</string>
     <string name="deadlines_description">Bevorstehende Prüfungen und Aufgaben</string>
+    <string name="notification_permission_title">Erinnerungen aktivieren?</string>
+    <string name="notification_permission_text">Credo kann dich an anstehende Fristen erinnern und daran, während einer Lerneinheit Pause zu machen.</string>
+    <string name="continue_label">Weiter</string>
+    <string name="not_now">Später</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Prüfung in %d Tag</item>

@@ -1,16 +1,32 @@
 package com.tom.romcom.ui
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.tom.romcom.R
+import com.tom.romcom.data.readNotificationPermissionAsked
+import com.tom.romcom.data.setNotificationPermissionAsked
 import com.tom.romcom.ui.calendar.TimetableSetupScreen
 import com.tom.romcom.ui.course.CourseSetupScreen
 import com.tom.romcom.ui.semester.SemesterSetupScreen
 import com.tom.romcom.ui.study.SessionEditScreen
-import com.tom.romcom.ui.study.StudySessionScreen
 import com.tom.romcom.ui.tasks.ExamEditScreen
 import com.tom.romcom.ui.tasks.TaskEditScreen
 
@@ -21,6 +37,41 @@ fun CredoApp(
     onTabRequestHandled: () -> Unit = {}
 ) {
     val backStack = rememberNavBackStack(MainAreaRoute)
+    val context = LocalContext.current
+    var showNotificationDialog by rememberSaveable { mutableStateOf(false) }
+    val permissionLauncher =
+        rememberLauncherForActivityResult(contract = ActivityResultContracts.RequestPermission()) { granted -> }
+
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !readNotificationPermissionAsked(context)
+        ) {
+            showNotificationDialog = true
+            setNotificationPermissionAsked(context)
+        }
+    }
+
+    if (showNotificationDialog) {
+        AlertDialog(
+            onDismissRequest = { showNotificationDialog = false },
+            title = { Text(stringResource(R.string.notification_permission_title)) },
+            text = { Text(stringResource(R.string.notification_permission_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showNotificationDialog = false
+                    permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }) {
+                    Text(stringResource(R.string.continue_label))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNotificationDialog = false }
+                ) {
+                    Text(stringResource(R.string.not_now))
+                }
+            }
+        )
+    }
 
     NavDisplay(
         entryDecorators = listOf(
@@ -69,7 +120,7 @@ fun CredoApp(
             entry<SessionEditRoute> { route ->
                 SessionEditScreen(
                     sessionId = route.sessionId,
-                    onBack ={ backStack.removeLastOrNull() },
+                    onBack = { backStack.removeLastOrNull() },
                     onSaved = { backStack.removeLastOrNull() },
                     onDeleted = { backStack.removeLastOrNull() }
                 )

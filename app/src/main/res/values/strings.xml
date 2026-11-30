@@ -139,6 +139,10 @@
     <string name="deadlines">Deadlines</string>
     <string name="breaks_description">Reminders to take a break during a study session</string>
     <string name="deadlines_description">Upcoming exams and tasks</string>
+    <string name="notification_permission_title">Turn on reminders?</string>
+    <string name="notification_permission_text">Credo can remind you of upcoming deadlines and when it is time for a break during a study session.</string>
+    <string name="continue_label">Continue</string>
+    <string name="not_now">Not now</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Exam in %d day</item>
