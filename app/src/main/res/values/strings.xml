@@ -143,6 +143,8 @@
     <string name="notification_permission_text">Credo can remind you of upcoming deadlines and when it is time for a break during a study session.</string>
     <string name="continue_label">Continue</string>
     <string name="not_now">Not now</string>
+    <string name="break_title">Time for a break</string>
+    <string name="break_text">You\'ve been studying for 90 minutes. Stand up and drink some water.</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Exam in %d day</item>
