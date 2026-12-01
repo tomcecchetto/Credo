@@ -58,6 +58,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/study_session_widget_info" />
         </receiver>
+        <receiver
+            android:name=".notifications.BreakReminderReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>
