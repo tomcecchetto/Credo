@@ -12,17 +12,25 @@ class BreakReminderReceiver : BroadcastReceiver() {
     }
 }
 
-fun scheduleBreakReminder(
-    context: Context,
-    triggerAtMillis: Long
-) {
-    val intent = Intent(context, BreakReminderReceiver::class.java)
-    val pendingIntent = PendingIntent.getBroadcast(
+private fun breakReminderPendingIntent(context: Context): PendingIntent =
+    PendingIntent.getBroadcast(
         context,
         0,
-        intent,
+        Intent(context, BreakReminderReceiver::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
+
+fun scheduleBreakReminder(
+    context: Context, triggerAtMillis: Long
+) {
+    val pendingIntent = breakReminderPendingIntent(context)
     val alarmManager = context.getSystemService(AlarmManager::class.java)
     alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
 }
+
+fun cancelBreakReminder(context: Context) {
+    val pendingIntent = breakReminderPendingIntent(context)
+    val alarmManager = context.getSystemService(AlarmManager::class.java)
+    alarmManager.cancel(pendingIntent)
+}
+
