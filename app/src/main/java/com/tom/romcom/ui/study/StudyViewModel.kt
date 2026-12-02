@@ -10,6 +10,8 @@ import com.tom.romcom.data.Course
 import com.tom.romcom.data.CredoDatabase
 import com.tom.romcom.data.Semester
 import com.tom.romcom.data.StudySession
+import com.tom.romcom.notifications.cancelBreakReminder
+import com.tom.romcom.notifications.scheduleBreakReminder
 import com.tom.romcom.widget.updateAllWidgets
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -58,6 +60,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     startTime = System.currentTimeMillis()
                 )
             )
+
+            val running = studySessionDao.getRunningSessionNow()
+            if (running != null) {
+                scheduleBreakReminder(getApplication(), running.startTime + 90 * 60_000)
+            }
             updateAllWidgets(getApplication())
         }
     }
@@ -71,6 +78,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 updateAllWidgets(getApplication())
             }
+            cancelBreakReminder(getApplication())
         }
     }
 }
