@@ -45,6 +45,8 @@ import com.tom.romcom.R
 import com.tom.romcom.START_TAB_EXTRA
 import com.tom.romcom.data.CredoDatabase
 import com.tom.romcom.data.StudySession
+import com.tom.romcom.notifications.cancelBreakReminder
+import com.tom.romcom.notifications.scheduleBreakReminder
 import com.tom.romcom.ui.Tab
 import com.tom.romcom.ui.formatTime
 import kotlinx.coroutines.flow.first
@@ -251,6 +253,10 @@ class StartSessionCallback : ActionCallback {
                 startTime = System.currentTimeMillis()
             )
         )
+        val running = studySessionDao.getRunningSessionNow()
+        if (running != null) {
+            scheduleBreakReminder(context, running.startTime + 90 * 60_000)
+        }
         updateAllWidgets(context)
     }
 }
@@ -268,6 +274,7 @@ class StopSessionCallback : ActionCallback {
                 running.copy(endTime = System.currentTimeMillis())
             )
         }
+        cancelBreakReminder(context)
         updateAllWidgets(context)
     }
 }
