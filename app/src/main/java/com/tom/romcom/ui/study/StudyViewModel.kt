@@ -10,6 +10,7 @@ import com.tom.romcom.data.Course
 import com.tom.romcom.data.CredoDatabase
 import com.tom.romcom.data.Semester
 import com.tom.romcom.data.StudySession
+import com.tom.romcom.notifications.BREAK_FIRST_MINUTES
 import com.tom.romcom.notifications.cancelBreakReminder
 import com.tom.romcom.notifications.scheduleBreakReminder
 import com.tom.romcom.widget.updateAllWidgets
@@ -63,7 +64,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
             val running = studySessionDao.getRunningSessionNow()
             if (running != null) {
-                scheduleBreakReminder(getApplication(), running.startTime + 90 * 60_000)
+                scheduleBreakReminder(
+                    getApplication(),
+                    running.startTime + BREAK_FIRST_MINUTES * 1000 * 60,
+                    BREAK_FIRST_MINUTES)
             }
             updateAllWidgets(getApplication())
         }

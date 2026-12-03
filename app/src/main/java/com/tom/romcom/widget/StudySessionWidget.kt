@@ -1,7 +1,6 @@
 package com.tom.romcom.widget
 
 import android.content.Context
-import androidx.compose.material3.Tab
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
@@ -45,6 +44,7 @@ import com.tom.romcom.R
 import com.tom.romcom.START_TAB_EXTRA
 import com.tom.romcom.data.CredoDatabase
 import com.tom.romcom.data.StudySession
+import com.tom.romcom.notifications.BREAK_FIRST_MINUTES
 import com.tom.romcom.notifications.cancelBreakReminder
 import com.tom.romcom.notifications.scheduleBreakReminder
 import com.tom.romcom.ui.Tab
@@ -255,7 +255,10 @@ class StartSessionCallback : ActionCallback {
         )
         val running = studySessionDao.getRunningSessionNow()
         if (running != null) {
-            scheduleBreakReminder(context, running.startTime + 90 * 60_000)
+            scheduleBreakReminder(
+                context,
+                running.startTime + BREAK_FIRST_MINUTES * 1000 * 60,
+                BREAK_FIRST_MINUTES)
         }
         updateAllWidgets(context)
     }
