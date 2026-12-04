@@ -19,8 +19,8 @@ android {
         applicationId = "com.tom.credo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 19
-        versionName = "1.17"
+        versionCode = 20
+        versionName = "1.17.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

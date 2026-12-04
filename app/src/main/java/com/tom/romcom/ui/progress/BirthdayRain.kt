@@ -108,7 +108,7 @@ fun BirthdayMessage(
             text = "Happy Birthday amore 💜 " +
                     "Ich wünsche dir für dis nechste Lebensjahr ganz viel Gsundheit, Glück, Lebensfreud, und natürlich unendlich Knuddels vom Benji. " +
                     "Danke dass es dich git und dass ich mit dir das Lebe derf erlebe. " +
-                    "Blieb so wie du bisch my love. Alles Gueti 💜",
+                    "Bliib so wie du bisch my love. Alles Gueti 💜",
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onPrimary

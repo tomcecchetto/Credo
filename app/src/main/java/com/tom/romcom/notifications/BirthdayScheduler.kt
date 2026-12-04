@@ -12,14 +12,14 @@ import java.time.temporal.ChronoUnit
 fun scheduleBirthdayNotifications(context: Context) {
     val messages = listOf(
         "Din unbeschriebliche Wille, dich z verbessere und vorwärts zmache. Da chönnd viel Lüüt viel lerne 💜",
-        "Dini Liebi zu dine Mitmensche und Tier. Dich als Kollegin (oder Fründin) ha isch es absoluts Privileg 💜",
+        "Dini Liebi zu dine Mitmensche und Tier. Dich als Kollegin (oder Fründin) zha isch es absoluts Privileg 💜",
         "De Weg wo du hinder dir hesch und wie du hüt im Lebe stahsch. Die Person wo du trotz dinere Gschicht worde bisch isch ned selbstverständlich, und wehe du vergissisch das je 💜",
-        "Wie du mich i minere schwierigste Ziit behandlet hesch. Kei ahnig wie ich das verdient han, aber ich bin dir so unendlich dankbar, dass ich das han derfe erlebe. Danke tusig 💜",
-        "Dis Umfeld und die tolle Lüüt wo du um dich hesch. En chline Chreis voller Lüüt wo dich sehr gern hend. Das pasiert nur Lüüt wos au verdient hend 💜",
+        "Wie du mich i minere schwierigste Ziit behandlet hesch. Kei Ahnig wie ich das verdient han, aber ich bin dir so unendlich dankbar, dass ich das han derfe erlebe. Danke tusig 💜",
+        "Dis Umfeld und die tolle Lüüt wo du um dich hesch. En chline Chreis voller Lüüt wo dich sehr gern hend. Das passiert nur Lüüt wos au verdient hend 💜",
         "Dich. Ich han mini Traumfrau a minere Siite und ich will niemer andersch a minere Siite wie dich bis zu mim letzte Atemzug. I love you 💜",
         "Dass du genau weisch, was du willsch und trotz ned immer guete Erfahrige no immer dra glaubsch, dass es das au git. Ich hoffe, ich han dir chli chönne zeige, dass dini Wünsch und Erwartige ned z höch sind. Im Gegeteil 💜",
-        "Last but not least i eim Wort: Bildhübsch. Supermodel. Engel. Du bisch perfekt so wie du bisch für mich. I love you vo ganzem Herze und freue mich, was alles no uf eus zuechunnt. Eis weissi: mit dir gits keis unmöglich. Usser das ich unlustig bin. De Zug isch abgfahre hehe. I LOVE YOU 💜",
-        "Was, doch no eppis? sorry hehe han eppis vergesse. I LOVE YOUUUUUUUUUUUUUUUUUU 💜")
+        "Last but not least i eim Wort: Bildhübsch. Supermodel. Engel. Du bisch perfekt so wie du bisch für mich. I love you vo ganzem Herze und freue mich, was alles no uf eus zuechunnt. Eis weissi: mit dir gits keis unmöglich. Usser dass ich unlustig bin. De Zug isch abgfahre hehe. I LOVE YOU 💜",
+        "Was, doch no eppis? Sorry hehe han eppis vergesse. I LOVE YOUUUUUUUUUUUUUUUUUU 💜")
     val alarmManager = context.getSystemService(AlarmManager::class.java)
     val today = LocalDate.now()
     val firstTime = LocalDateTime.now()
