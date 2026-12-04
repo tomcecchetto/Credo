@@ -7,6 +7,7 @@ import com.tom.romcom.R
 
 const val BREAKS_CHANNEL_ID = "breaks_channel_id"
 const val DEADLINES_CHANNEL_ID = "deadlines_channel_id"
+const val BIRTHDAY_CHANNEL_ID = "birthday_channel_id"
 
 fun createNotificationChannels(context: Context) {
     val breaksChannel = NotificationChannel(
@@ -23,7 +24,17 @@ fun createNotificationChannels(context: Context) {
     )
     deadlinesChannel.description = context.getString(R.string.deadlines_description)
 
+    val birthdayChannel = NotificationChannel(
+        BIRTHDAY_CHANNEL_ID,
+        context.getString(R.string.birthday_secret),
+        NotificationManager.IMPORTANCE_HIGH
+    )
+    birthdayChannel.description = context.getString(R.string.birthday_secret_description)
+
     val manager = context.getSystemService(NotificationManager::class.java)
     manager.createNotificationChannel(breaksChannel)
     manager.createNotificationChannel(deadlinesChannel)
+    manager.createNotificationChannel(birthdayChannel)
+
+
 }

@@ -145,6 +145,8 @@
     <string name="not_now">Später</string>
     <string name="break_title">Zeit für eine Pause</string>
     <string name="break_text">Du lernst seit 90 Minuten. Steh kurz auf und trink etwas Wasser.</string>
+    <string name="birthday_secret">Geheim</string>
+    <string name="birthday_secret_description">Area 59 security clearance needed</string>
 
     <plurals name="exam_in_days">
         <item quantity="one">Prüfung in %d Tag</item>
