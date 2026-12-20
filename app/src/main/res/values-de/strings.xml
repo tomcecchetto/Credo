@@ -144,7 +144,11 @@
     <string name="continue_label">Weiter</string>
     <string name="not_now">Später</string>
     <string name="break_title">Zeit für eine Pause</string>
-    <string name="break_text">Du lernst seit 90 Minuten. Steh kurz auf und trink etwas Wasser.</string>
+    <string name="break_text">Du lernst seit %d Minuten. Steh kurz auf und trink etwas Wasser.</string>
+    <string name="break_title_2">Immer noch am Lernen?</string>
+    <string name="break_text_2">Du lernst schon seit über %d Stunden. Gönn dir 10 Minuten Pause, dein Kopf wird es dir danken.</string>
+    <string name="break_title_3">Vergessen zu stoppen?</string>
+    <string name="break_text_3">Deine Lerneinheit läuft seit über %d Stunden. Mach eine Pause oder beende sie, wenn du fertig bist.</string>
     <string name="birthday_secret">Geheim</string>
     <string name="birthday_secret_description">Area 59 security clearance needed</string>
 

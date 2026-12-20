@@ -12,7 +12,12 @@ private const val BREAK_STEP_MINUTES = 45
 
 class BreakReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        showBreakNotification(context)
+        val minutes = intent.getIntExtra(BREAK_MINUTES_EXTRA, BREAK_FIRST_MINUTES)
+        showBreakNotification(context, minutes)
+        scheduleBreakReminder(
+            context,
+            System.currentTimeMillis() + BREAK_STEP_MINUTES * 60 * 1000,
+            minutes + BREAK_STEP_MINUTES)
     }
 }
 

@@ -144,7 +144,11 @@
     <string name="continue_label">Continue</string>
     <string name="not_now">Not now</string>
     <string name="break_title">Time for a break</string>
-    <string name="break_text">You\'ve been studying for 90 minutes. Stand up and drink some water.</string>
+    <string name="break_text">You\'ve been studying for %d minutes. Stand up and drink some water.</string>
+    <string name="break_title_2">Still studying?</string>
+    <string name="break_text_2">You\'ve been studying for over %d hours. Take 10 minutes off, your brain will thank you.</string>
+    <string name="break_title_3">Did you forget to stop?</string>
+    <string name="break_text_3">Your session has been running for over %d hours. Take a break, or stop it if you\'re done.</string>
     <string name="birthday_secret">Secret</string>
     <string name="birthday_secret_description">Area 59 security clearance needed</string>
 
