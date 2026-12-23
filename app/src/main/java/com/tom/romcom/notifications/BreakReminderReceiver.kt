@@ -8,7 +8,7 @@ import android.content.Intent
 
 private const val BREAK_MINUTES_EXTRA = "break_minutes"
 const val BREAK_FIRST_MINUTES = 90
-private const val BREAK_STEP_MINUTES = 45
+private const val BREAK_STEP_MINUTES = 60
 
 class BreakReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
